@@ -12,103 +12,200 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#2b3d27">
+
 <style>
-.donation-area {
-  display: flex;
+
+/* Foundations of Life donation section */
+
+.fol-giving {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 32px;
-  margin-top: 28px;
-  margin-bottom: 16px;
+  gap: clamp(24px, 4vw, 56px);
+  padding: 28px 0;
+  margin: 0 0 24px;
+  border-top: 1px solid rgba(43, 61, 39, 0.28);
+  border-bottom: 1px solid rgba(43, 61, 39, 0.28);
 }
 
-.donation-button {
-  display: inline-block;
+.fol-giving__intro {
+  min-width: 0;
+}
+
+.fol-giving__kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #526d65;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.fol-giving__title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(25px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #243420;
+  margin: 0;
+}
+
+.fol-giving a.fol-giving__button,
+.fol-giving a.fol-giving__button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 15px 36px;
   background-color: #2b3d27;
   color: #ffffff;
-  padding: 16px 40px;
-  border: 2px solid #2b3d27;
-  border-radius: 6px;
+  border: 1px solid #2b3d27;
+  border-radius: 4px;
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
-  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
   transition: background-color 0.2s ease,
               border-color 0.2s ease;
 }
 
-.donation-button:visited {
-  color: #ffffff;
-}
-
-.donation-button:hover {
+.fol-giving a.fol-giving__button:hover {
   background-color: #405b39;
   border-color: #405b39;
   color: #ffffff;
   text-decoration: none;
 }
 
-.donation-button:focus-visible,
-.donation-qr a:focus-visible {
+.fol-giving a.fol-giving__button:focus-visible,
+.fol-giving__qr a:focus-visible {
   outline: 3px solid #2b3d27;
   outline-offset: 5px;
 }
 
-.donation-qr {
-  text-align: center;
-  max-width: 100%;
+.fol-giving__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-left: 32px;
+  border-left: 1px solid rgba(43, 61, 39, 0.20);
 }
 
-.donation-qr a {
-  display: inline-block;
-  text-decoration: none;
+.fol-giving__qr a {
+  display: block;
   border: none;
-  vertical-align: top;
+  text-decoration: none;
+  line-height: 0;
 }
 
-.donation-qr img {
+.fol-giving__qr img {
   display: block;
   box-sizing: border-box;
-  width: 226px;
-  max-width: 100%;
-  height: auto;
+  width: 112px;
+  height: 112px;
+  padding: 13px;
   background-color: #ffffff;
-  padding: 26px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
-.donation-qr-label {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  color: #2b3d27;
-  margin: 8px 0 0;
+.fol-giving__caption {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #43533e;
   text-align: center;
+  white-space: nowrap;
+  line-height: 1.4;
+  margin: 7px 0 0;
 }
 
-@media (max-width: 600px) {
-  .donation-area {
-    flex-direction: column;
-    align-items: center;
+/* Tablet layout */
+
+@media (max-width: 850px) {
+  .fol-giving {
+    gap: 24px;
+  }
+
+  .fol-giving__qr {
+    padding-left: 20px;
+  }
+
+  .fol-giving a.fol-giving__button {
+    padding: 14px 26px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+  .fol-giving {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 22px;
+    padding: 26px 0;
+  }
+
+  .fol-giving__intro {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .fol-giving__title {
+    font-size: 28px;
+  }
+
+  .fol-giving a.fol-giving__button {
+    justify-self: end;
+    padding: 15px 28px;
+    font-size: 18px;
+  }
+
+  .fol-giving__qr {
+    justify-self: start;
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .fol-giving {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .fol-giving {
+    grid-template-columns: 1fr;
+    justify-items: center;
     gap: 20px;
-    margin-top: 24px;
   }
 
-  .donation-button {
-    box-sizing: border-box;
+  .fol-giving a.fol-giving__button {
+    justify-self: center;
     width: 100%;
-    max-width: 280px;
+  }
+
+  .fol-giving__qr {
+    justify-self: center;
   }
 }
+
 </style>
 </head>
 <body>
+
 <div class="doc-strip">
 <span class="doc-strip__label">FOUNDATIONS OF LIFE</span>
 <span class="doc-strip__meta">DOC. 01: MISSION</span>
 <span class="doc-strip__meta doc-strip__meta--right">REV. <span id="doc-rev">2026.12</span></span>
 </div>
+
 <header class="site-header">
 <nav class="site-nav">
 <a href="index.html" class="site-nav__mark"><img src="img/fol-icon.png" alt="" class="site-nav__emblem" width="48" height="48"><span>Foundations&nbsp;of&nbsp;Life</span></a>
@@ -122,7 +219,9 @@
 </div>
 </nav>
 </header>
+
 <main>
+
 <section class="hero hero--with-emblem">
 <div class="hero__text">
 <p class="hero__kicker">Mission Statement, Bylaws §1.2</p>
@@ -134,37 +233,48 @@ breaking synthetic dependency in food and agricultural systems and by transferri
 regenerative knowledge freely, globally, without regard to national borders, because
 degraded soil and food insecurity do not recognize the lines drawn on maps.
 </p>
-
-<!-- Foundations of Life Donations -->
-<div class="donation-area">
-<a href="https://givebutter.com/c/UIQTES"
-   class="donation-button"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Donate to Foundations of Life through Givebutter (opens in a new tab)">
-Donate
-</a>
-
-<div class="donation-qr">
-<a href="https://givebutter.com/c/UIQTES"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Open the Foundations of Life donation campaign in a new tab">
-<img src="img/qr-code.png"
-     alt="Scan to donate to Foundations of Life through Givebutter"
-     width="226"
-     height="226">
-</a>
-<p class="donation-qr-label">Scan to Donate</p>
-</div>
-</div>
-<!-- End Foundations of Life Donations -->
-
 </div>
 <div class="hero__emblem-wrap">
 <img src="img/fol-emblem.png" alt="Foundations of Life emblem: a seedling rooted in living soil, with forest, water, sun, fields, and people" class="hero__emblem" width="512" height="512">
 </div>
 </section>
+
+<!-- Foundations of Life Giving Section -->
+
+<section class="fol-giving" aria-labelledby="giving-title">
+
+<div class="fol-giving__intro">
+<p class="fol-giving__kicker">Support Our Mission</p>
+<h2 class="fol-giving__title" id="giving-title">
+Stewardship Begins With Us
+</h2>
+</div>
+
+<a class="fol-giving__button"
+   href="https://givebutter.com/untitled-campaign-uiqtes"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Donate to Foundations of Life through Givebutter, opens in a new tab">
+Donate
+</a>
+
+<div class="fol-giving__qr">
+<a href="https://givebutter.com/untitled-campaign-uiqtes"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Open the Foundations of Life donation campaign in a new tab">
+<img src="img/qr-code.png"
+     alt="Scan to donate to Foundations of Life"
+     width="112"
+     height="112">
+</a>
+<p class="fol-giving__caption">Scan to Donate</p>
+</div>
+
+</section>
+
+<!-- End Foundations of Life Giving Section -->
+
 <section class="plate">
 <div class="plate__frame">
 <div class="plate__placeholder">
@@ -174,6 +284,7 @@ Donate
 <p class="plate__caption">Field documentation will be added as work progresses and publication permissions are secured.</p>
 </div>
 </section>
+
 <section class="pillars">
 <p class="section-kicker">Sec. 2: The Three Pillars</p>
 <div class="pillars__grid">
@@ -205,6 +316,7 @@ productive, living use, reversing the damage synthetic dependency leaves behind.
 </article>
 </div>
 </section>
+
 <section class="thesis">
 <p class="section-kicker">Sec. 3: Why This Work</p>
 <blockquote class="thesis__statement">
@@ -218,6 +330,7 @@ that could reverse either should not be gated by geography, income, or instituti
 access.
 </p>
 </section>
+
 <section class="thesis">
 <p class="section-kicker">Sec. 4: Organizational Status</p>
 <p class="thesis__body">
@@ -230,17 +343,21 @@ Our charitable registration with the Oregon Department of Justice was formally a
 <a href="support.html" class="text-link">Learn more about supporting our mission.</a>
 </p>
 </section>
+
 <section class="footnotes">
 <ol>
 <li id="fn1">Foundations of Life, Bylaws, Section 1.2 (Mission). <a href="#fnref1" class="footnote-back">↩</a></li>
 </ol>
 </section>
+
 </main>
+
 <footer class="site-footer">
 <div class="site-footer__row">
 <span>Foundations of Life</span>
 <span>A 501(c)(3) nonprofit organization</span>
 </div>
 </footer>
+
 </body>
 </html>
